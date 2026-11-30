@@ -57,3 +57,8 @@
     * mkdir.c - 0.0.5: initialize superblock struct
     * rm.c - 0.0.4: initialize superblock struct
     * stat.c - 0.0.3: initialize superblock struct
+
+11/29/2026 - 0.0.10
+  * issue #9 - Implement fsck
+  * application change
+    * fsck.c - 0.0.1: initial commit

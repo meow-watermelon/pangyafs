@@ -55,12 +55,13 @@ As an educational project focusing on core fundamentals, PangYa FS currently ope
 |--|--|
 | `mkfs.pangya` | Formats a new disk image with custom inode and size parameters |
 | `df.pangya` | Reports filesystem usage |
-| `chfs.pangya` | Change filesystem status |
 | `stat.pangya` | Displays detailed inode-level metadata for any path |
 | `ls.pangya` | Lists directory contents with metadata (Inode, Link Count, Size, Type) |
 | `mkdir.pangya` | Creates directory |
 | `rm.pangya` | Removes files/directories |
 | `cp.pangya` | Copies files from the Host OS into a PangYa FS directory |
+| `chfs.pangya` | Change filesystem status |
+| `fsck.pangya` | Check filesystem |
 
 ## Get Started
 
@@ -157,6 +158,21 @@ $ ./ls.pangya -f pangyafs.img /
 $ ./chfs.pangya -f pangyafs.img -r
 $ ./mkdir.pangya -f pangyafs.img /dir2
 ERROR: filesystem is read-only on disk image file pangyafs.img
+
+# check filesystem
+$ ./fsck.pangya -f pangyafs.img
+===== SUPERBLOCK CHECK =====
+
+Error Count: 0
+Fatal Count: 0
+
+===== INODE CHECK =====
+
+Error Count: 0
+
+===== DISK BLOCK CHECK =====
+
+Error Count: 0
 ```
 
 ## Roadmap & Future Implementation
@@ -165,7 +181,7 @@ ERROR: filesystem is read-only on disk image file pangyafs.img
 - [ ] Indirect Block Support (Files > 16KB)
 - [ ] Hard Link Support & Reference Counting
 - [ ] Symbolic Links
-- [ ] `fsck.pangya` Implementation
+- [x] `fsck.pangya` Implementation
 - [ ] UNIX VFS Support
 
 ## Design Documentation
